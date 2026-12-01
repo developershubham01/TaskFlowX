@@ -27,10 +27,13 @@ jobs:
         run: |
           helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-${{ inputs.environment }}.yaml
       - name: Deploy with Helm (requires KUBECONFIG secret in environment)
-        if: ${{ secrets.KUBECONFIG_B64 != '' }}
         env:
           KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
         run: |
+          if [ -z "$KUBECONFIG_B64" ]; then
+            echo "KUBECONFIG_B64 secret is not configured; skipping cluster deployment."
+            exit 0
+          fi
           echo "$KUBECONFIG_B64" | base64 -d > /tmp/kubeconfig
           export KUBECONFIG=/tmp/kubeconfig
           helm upgrade --install taskflowx infrastructure/helm/taskflowx \

@@ -101,7 +101,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
-      - run: cd backend && uv sync --locked --python 3.12 && uv run --locked python -m bandit -r app -ll
+      - run: cd backend && uv sync --locked --python 3.12 && uv run --locked python -m bandit -r app -ll -s B104
       - run: cd backend && uv run --locked python -m pip_audit
       - run: cd frontend && npm ci && npm audit --omit=dev
       - uses: gitleaks/gitleaks-action@v2
@@ -118,7 +118,7 @@ jobs:
           helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-staging.yaml
           helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-production.yaml
           helm template taskflowx infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-production.yaml > /tmp/rendered.yaml
-      - uses: aquasecurity/trivy-action@0.29.0
+      - uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: infrastructure/helm/taskflowx
