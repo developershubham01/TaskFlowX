@@ -1,236 +1,258 @@
-# TaskFlowX
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="TaskFlowX Banner" width="100%" />
+</p>
 
-Distributed task scheduling and workflow automation, implemented in verified phases.
-**Current checkpoint: Phase 03 — Foundation.** The execution engine, authentication,
-DAG editor, and production deployment are future work, not implemented features.
+<p align="center">
+  <img src="docs/assets/logo-dark.svg" alt="TaskFlowX Logo" width="240" />
+</p>
 
-This checkpoint provides a FastAPI application, a React/TypeScript/Tailwind service-health
-screen, environment validation, structured JSON logging, bounded dependency probes,
-dependency locks, tests, and a local Compose configuration. PostgreSQL owns durable state
-in the planned architecture; RabbitMQ delivers work; Redis supports transient functions.
-See [the architecture](docs/01_SYSTEM_ARCHITECTURE.md) and
-[implementation status](docs/IMPLEMENTATION_STATUS.md).
+<h1 align="center">TaskFlowX — Distributed DAG Task Scheduling &amp; Workflow Automation Platform</h1>
 
-## Prerequisites
+<p align="center">
+  <strong>Event-driven workflow orchestration with Kahn's topological DAG scheduling, transactional outbox dispatch, lease-fenced Python workers, real-time WebSocket replay, and Kubernetes Helm deployment.</strong>
+</p>
 
-- Docker Engine/Desktop with Linux containers and Docker Compose v2 for the full local stack.
-  On Windows use Docker Desktop with WSL2. Docker is **not available on the validation host**.
-- For host development: Python 3.12–3.14, `uv` 0.13.10, Node.js 24 LTS and npm.
-  Python 3.14.5 and Node.js 24.17.0 were used for the checks reported here.
-- GNU Make is optional. Every target has a direct command below; PowerShell does not need Make.
-- Ports 5173, 8000, 5432, 5672, 15672, and 6379 must be free.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/FastAPI-Async-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL 17" />
+  <img src="https://img.shields.io/badge/RabbitMQ-4-FF6600?logo=rabbitmq&logoColor=white" alt="RabbitMQ 4" />
+  <img src="https://img.shields.io/badge/Redis-8-DC382D?logo=redis&logoColor=white" alt="Redis 8" />
+  <img src="https://img.shields.io/badge/React-19%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black" alt="React 19" />
+  <img src="https://img.shields.io/badge/Kubernetes-Local%20Verified-326CE5?logo=kubernetes&logoColor=white" alt="Kubernetes Local Verified" />
+  <img src="https://img.shields.io/badge/Public%20Prod-Blocked%20(Nginx%20CVEs)-DC2626" alt="Public Prod Blocked" />
+</p>
 
-Use a working Python interpreter. The validation host's bare `python` command points to a
-missing installation; its working command is
-`& 'C:\Users\shubh\AppData\Local\Python\bin\python.exe'` in PowerShell.
-Substitute that command for `python` where necessary. Do not change global PATH just to run this project.
+> **Deployment Status Notice**: Local Docker Compose (`19` containers) and local Docker Desktop Kubernetes (`Helm v4.3.2`, `v1.36.1`) deployments are **verified**. **Public production deployment remains BLOCKED** due to 4 unresolved upstream CRITICAL CVEs in `nginx 1.30.6-r1` inside `taskflowx-frontend:latest` (see [Security Architecture](#security-architecture) and [docs/FINAL_SECURITY_REPORT.md](docs/FINAL_SECURITY_REPORT.md)).
 
-## Start with Docker Compose
+---
 
-Run from the `TaskFlowX` directory:
+## Table of Contents
+- [Problem Statement](#problem-statement)
+- [Proposed Solution](#proposed-solution)
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [System Architecture](#system-architecture)
+- [Distributed Workflow Execution Architecture](#distributed-workflow-execution-architecture)
+- [DAG Execution Example](#dag-execution-example)
+- [Application Screenshots](#application-screenshots)
+- [Docker Compose Installation](#docker-compose-installation)
+- [Local Kubernetes & Helm Deployment](#local-kubernetes--helm-deployment)
+- [Environment Configuration & Migrations](#environment-configuration--migrations)
+- [Local Development](#local-development)
+- [API & WebSocket Documentation](#api--websocket-documentation)
+- [Testing & Benchmarks](#testing--benchmarks)
+- [Security Architecture](#security-architecture)
+- [Known Limitations & Roadmap](#known-limitations--roadmap)
+- [Project Structure](#project-structure)
+- [License & Author](#license--author)
 
-```sh
-python scripts/init_env.py
-docker compose config --quiet
-docker compose up -d --build
-docker compose ps
-python scripts/smoke_test.py
+---
+
+## Problem Statement
+Running multi-step data or automation pipelines inside synchronous HTTP request handlers breaks down under long-running tasks, transient network errors, and worker crashes. Naive message-queue designs also suffer from dual-write inconsistencies (committing database state without publishing to the broker) and stale state corruption when a crashed worker resumes after a retry has already started.
+
+## Proposed Solution
+TaskFlowX establishes **PostgreSQL 17** as the single source of truth across 24 tables and decouples orchestration from execution using:
+1. **Kahn's $O(V+E)$ Topological DAG Validation & Scheduling** with immutable workflow versions.
+2. **Transactional Outbox Dispatch** (`FOR UPDATE SKIP LOCKED`) to **RabbitMQ** priority and dead-letter exchanges.
+3. **Time-Bounded Execution Leases & UUID Fencing Tokens** so worker crashes trigger safe retries without stale overwrites.
+4. **Durable Execution Events + Redis Pub/Sub + Ticket-Authenticated WebSockets** with sequence-based reconnect replay.
+
+## Key Features
+- **Visual DAG Builder**: React Flow canvas with Dagre auto-layout, node configuration panel, and cycle validation.
+- **Distributed Workers**: Concurrent RabbitMQ consumers running an allowlisted Python task registry with bounded exponential-backoff retries.
+- **Cron & Idempotency**: `croniter` scheduling with `SKIP` / `FIRE_ONCE` / `CATCH_UP` misfire policies, `Idempotency-Key` headers, and `(schedule_id, scheduled_for)` deduplication.
+- **Real-Time Observability**: Live DAG node transitions, Gantt execution timeline, virtualized XSS-safe log viewer, Prometheus, Grafana, Alertmanager, and Loki/Alloy.
+- **Security & Governance**: JWT access tokens (in memory), rotating `HttpOnly` refresh cookies, workspace RBAC (`OWNER`, `ADMIN`, `OPERATOR`, `VIEWER`), audit logs, and persistent notifications.
+
+## Technology Stack
+| Layer | Stack |
+|---|---|
+| **Backend API & Services** | Python 3.12, FastAPI, SQLAlchemy 2.0 (async `psycopg`), Alembic, Pydantic v2, `aio-pika`, `croniter` |
+| **Data & Messaging** | PostgreSQL 17, RabbitMQ 4 (`taskflowx.tasks` / `taskflowx.dlx`), Redis 8 |
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS, `@xyflow/react`, Dagre, TanStack Query, Zustand, Recharts |
+| **Infrastructure & Observability** | Docker Compose, Kubernetes, Helm v4, GitHub Actions, Prometheus, Grafana, Alertmanager, Loki, Alloy |
+| **Testing & Security** | Pytest, Hypothesis, Ruff, strict `mypy`, Vitest, Playwright, `axe-core`, Locust, Bandit, Trivy, Gitleaks |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+  User["Browser / API Client"] -->|HTTP / WS| Nginx["Nginx SPA Proxy"]
+  Nginx -->|/api/v1 & /ws| API["FastAPI Control Plane"]
+  API --> PG[("PostgreSQL 17 (24 Tables)")]
+  API --> Redis[("Redis 8 (Tickets, Rate Limit, Pub/Sub)")]
+  Sched["Scheduler"] --> PG
+  Disp["Outbox Dispatcher"] --> PG
+  Disp -->|AMQP| RMQ["RabbitMQ 4 (Priority + DLX)"]
+  RMQ --> Workers["Distributed Python Workers"]
+  Workers --> PG
+  Relay["Event Relay"] --> PG
+  Relay --> Redis
 ```
 
-The setup script generates unique local passwords in `.env` and refuses to overwrite an
-existing file. `.env.example` contains no passwords. Do not use `cp .env.example .env`:
-the template intentionally has blank required credentials. Generated credentials use
-URL-safe hexadecimal characters. If you supply your own credentials, percent-encode them
-in URLs; Compose interpolates its user/password variables directly into internal URLs.
+## Distributed Workflow Execution Architecture
 
-Open the frontend at [localhost:5173](http://localhost:5173), the API docs at
-[localhost:8000/docs](http://localhost:8000/docs), and RabbitMQ management at
-[localhost:15672](http://localhost:15672). RabbitMQ credentials are in your local `.env`.
-All published ports bind to loopback. The frontend proxies `/health/` to the API.
+```mermaid
+sequenceDiagram
+  autonumber
+  participant API as FastAPI
+  participant PG as PostgreSQL
+  participant Disp as Outbox Dispatcher
+  participant RMQ as RabbitMQ
+  participant W as Worker
+  participant Red as Redis Pub/Sub
 
-Compose starts PostgreSQL, runs the one-shot `migrate` service, and waits for RabbitMQ
-health before creating the API. Redis readiness does not gate durable dependencies.
-The Alembic runner is real, but **there are no domain schema revisions in Phase 03**;
-`upgrade head` only establishes the migration baseline. Phase 04 adds tables and revisions.
-The health endpoint currently checks connectivity, not schema version compatibility.
-
-```sh
-docker compose logs -f --tail=100
-docker compose run --rm migrate
-docker compose down
+  API->>PG: Insert WorkflowRun + TaskRuns + outbox_messages (1 TX)
+  Disp->>PG: Claim PENDING outbox (FOR UPDATE SKIP LOCKED)
+  Disp->>RMQ: Publish task message (priority 0-9)
+  W->>PG: Create TaskAttempt (lease_expires_at + fence_token)
+  W->>W: Execute allowlisted Python task
+  W->>PG: Fenced commit (WHERE fence_token = :token) + enqueue downstream
+  PG-->>Red: Event Relay publishes execution_events
+  Red-->>API: Live WebSocket push to subscribers
 ```
 
-`down` preserves named database/broker/cache volumes. Existing volumes retain their initial
-credentials: regenerating `.env` does not rotate existing PostgreSQL/RabbitMQ accounts.
-Do not use `down --volumes` unless you intend to destroy local data.
+## DAG Execution Example
 
-## Develop on the host
-
-Initialize `.env` once as above, then start only dependencies:
-
-```sh
-docker compose up -d postgres rabbitmq redis
-python -m pip install uv==0.13.10
-cd backend
-uv sync --locked --python 3.12
-uv run --locked --env-file ../.env python -m alembic upgrade head
-uv run --locked --env-file ../.env python -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --reload --no-access-log --no-proxy-headers
+```mermaid
+flowchart LR
+  A["generate_data (HIGH)"] --> B["validate_records (NORMAL)"]
+  A --> C["transform_records (NORMAL)"]
+  B --> D["aggregate_store (NORMAL)"]
+  C --> D
+  D --> E["generate_report (LOW)"]
 ```
 
-Use `--python 3.14` instead if that is your installed supported interpreter. Run in another terminal:
-
-```sh
-cd frontend
-npm ci
-npm run dev
+Run the reproducible 5-node diamond ETL portfolio demo against a running stack:
+```powershell
+.\backend\.venv\Scripts\python.exe scripts\demo_portfolio.py --base-url http://127.0.0.1:8000
 ```
+See [examples/portfolio_demo_workflow.json](examples/portfolio_demo_workflow.json) and [docs/DEMO_VIDEO_SCRIPT.md](docs/DEMO_VIDEO_SCRIPT.md).
 
-Vite proxies `/health/` to `127.0.0.1:8000`; credentials never enter frontend environment
-variables or the JavaScript bundle. The UI fetches once on mount and on explicit refresh,
-aborts on unmount, and times out after five seconds. It shows actual API results, not sample metrics.
+---
 
-Without PostgreSQL/RabbitMQ/Redis, the API can still start: liveness returns 200 and
-readiness returns 503. Unit tests and frontend tests do not require those services.
+## Application Screenshots
 
-## Checks
+| Overview Dashboard | Visual DAG Builder |
+|---|---|
+| ![Overview Dashboard](docs/screenshots/main_dashboard.png) | ![Visual DAG Builder](docs/screenshots/workflow_builder.png) |
 
-From `backend`:
+| Live Execution DAG | Execution Timeline |
+|---|---|
+| ![Live Execution DAG](docs/screenshots/live_execution_dag.png) | ![Execution Timeline](docs/screenshots/execution_timeline.png) |
 
-```sh
-uv sync --locked
-uv run --locked python -m ruff check . ../scripts
-uv run --locked python -m ruff format --check . ../scripts
-uv run --locked python -m mypy app
-uv run --locked python -m pytest -q
-uv run --locked python -m alembic upgrade head --sql
-```
+| Live Log Viewer | Analytics & Light Mode |
+|---|---|
+| ![Live Log Viewer](docs/screenshots/live_log_viewer.png) | ![Light Mode](docs/screenshots/light_mode.png) |
 
-From `frontend`:
+All 21 captured screenshots (login, register, task config panel, published/completed workflows, schedules, workers, queues, team, audit logs, notifications, dark/light modes) live in [docs/screenshots/](docs/screenshots/).
 
-```sh
-npm ci
-npm run lint
-npm run format:check
-npm test
-npm run build
-```
+---
 
-Opt into the real-service integration test after starting all dependencies. In PowerShell,
-from `backend`:
+## Docker Compose Installation
 
 ```powershell
-$env:TASKFLOWX_INTEGRATION = '1'
-uv run --locked --env-file ../.env python -m pytest -q -m integration
-Remove-Item Env:TASKFLOWX_INTEGRATION
+# 1. Initialize local environment secrets (.env)
+python scripts/init_env.py
+
+# 2. Build and start the full stack with 3 worker replicas
+docker compose up -d --build --wait --scale worker=3
+
+# 3. Verify API and Frontend health
+python scripts/smoke_test.py --base-url http://127.0.0.1:8000
+python scripts/smoke_test.py --base-url http://127.0.0.1:5173
 ```
 
-In POSIX shells:
+- **Frontend UI**: `http://127.0.0.1:5173`
+- **FastAPI Docs**: `http://127.0.0.1:8000/docs`
 
-```sh
-TASKFLOWX_INTEGRATION=1 uv run --locked --env-file ../.env python -m pytest -q -m integration
+## Local Kubernetes & Helm Deployment
+
+Verified on **Docker Desktop Kubernetes (`v1.36.1`)** with **Helm `v4.3.2`**:
+
+```powershell
+# Lint chart across all environment values files
+helm lint infrastructure/helm/taskflowx
+helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-development.yaml
+
+# Deploy using automation scripts
+./scripts/k8s_build_images.ps1
+./scripts/k8s_deploy.ps1
+./scripts/k8s_verify.ps1
 ```
 
-The default suite explicitly skips this integration test. A passing unit test with injected
-probes is not proof that PostgreSQL, RabbitMQ, Redis, Docker images, or Compose work together.
+See [docs/KUBERNETES_DEPLOYMENT_RESULTS.md](docs/KUBERNETES_DEPLOYMENT_RESULTS.md) and [docs/HELM_DEPLOYMENT_GUIDE.md](docs/HELM_DEPLOYMENT_GUIDE.md).
 
-| Make target | Direct command(s) |
-|---|---|
-| `up` | `docker compose up -d --build` |
-| `down` | `docker compose down` |
-| `migrate` | `docker compose run --rm migrate` |
-| `logs` | `docker compose logs -f --tail=100` |
-| `test` | Backend `uv run --locked python -m pytest`; frontend `npm test` |
-| `lint` | Backend Ruff check/format-check and mypy; frontend lint/format-check/build above |
-| `format` | Backend `uv run --locked python -m ruff check --fix . ../scripts`, then `uv run --locked python -m ruff format . ../scripts`; frontend `npm run format` |
+## Environment Configuration & Migrations
+- Configuration template: [.env.example](.env.example) (copied/initialized to gitignored `.env`).
+- Database migrations (Alembic revision `5edb2c852910`, 24 tables):
+  ```powershell
+  cd backend
+  ..\backend\.venv\Scripts\python.exe -m alembic upgrade head
+  ```
 
-`demo` is deliberately absent until a workflow can actually execute. The current
-`scripts/smoke_test.py` checks only health endpoints and requires all three dependencies healthy.
+## Local Development
+```powershell
+# Start infrastructure dependencies
+docker compose up -d --wait postgres rabbitmq redis
 
-## Health and logging contract
-
-| Endpoint | Behavior |
-|---|---|
-| `GET /health/live` | 200 with `{"status":"alive"}` regardless of dependency availability |
-| `GET /health/ready` | Concurrent PostgreSQL `SELECT 1`, RabbitMQ connect/channel, Redis PING |
-| All required dependencies healthy | 200, `status: ready` |
-| Redis down only | 200, `status: degraded`, Redis marked `down` |
-| PostgreSQL or RabbitMQ down | 503, `status: not_ready` |
-
-Each check has a two-second default deadline, configurable between 0.05 and 10 seconds.
-Cancelled/time-limited checks do not expose exception text or connection URLs. PostgreSQL
-connections and Redis connections are bounded; RabbitMQ uses a short-lived connection per probe.
-Application lifespan owns and closes clients. No dependency I/O runs at import time.
-
-JSON logs contain UTC timestamp, level, logger, an allowlisted event, and optional generated
-request ID, HTTP status and duration. Request bodies, headers, query strings, SQL and raw
-exception text are omitted. Third-party free-form messages become `library_log`; this trades
-diagnostic detail for avoiding accidental secret disclosure. Phase 08 can add carefully
-reviewed structured diagnostics. Uvicorn access logging is disabled. Request IDs are generated
-server-side, and responses include `X-Request-ID`, `Cache-Control: no-store`, and `nosniff`.
-
-Settings use the `TASKFLOWX_` prefix and load `.env` from the working directory. Host commands
-explicitly load the root file via `uv --env-file`. CORS accepts only configured explicit origins;
-production mode hides OpenAPI/docs. This foundation has **no authentication** and is intended
-for local development. Production hardening, TLS, RBAC, limits, metrics and deployment arrive
-in their specified phases. Local Redis has no password and is bound to loopback only.
-
-## Dependencies and reproducibility
-
-`backend/uv.lock` locks the full Python dependency graph. `backend/requirements.lock` is the
-hashed runtime export used by Docker's `pip install --require-hashes`. The Python image uses
-3.12; host checks used 3.14. Dependencies include FastAPI/Pydantic, SQLAlchemy with psycopg's
-async driver, aio-pika, Redis and Alembic. They were resolved together and exercised by the
-available tests; no cross-platform runtime claim is made from lock resolution alone.
-
-`frontend/package-lock.json` locks React 19, TypeScript, Vite, Tailwind, Vitest and development
-tools; direct dependencies are exact versions. Docker base/service images are pinned by
-registry manifest digest. Their manifests were verified, but images were not built or run here.
-Pinning does not substitute for ongoing dependency/security updates.
-
-To deliberately refresh dependencies, review changes and rerun checks:
-
-```sh
+# Backend API (port 8001)
 cd backend
-uv lock --upgrade
-uv sync --locked
-uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file requirements.lock
-cd ../frontend
-npm outdated
+.\.venv\Scripts\python.exe -m app --port 8001
+
+# Frontend dev server (port 5173)
+cd frontend
+npm install && npm run dev
 ```
 
-Use explicit reviewed npm updates and commit both manifest and lockfile. Do not delete locks
-as a troubleshooting step. The latest resolved Starlette currently emits a TestClient/httpx
-deprecation warning; it does not fail the reported tests.
+## API & WebSocket Documentation
+- **REST OpenAPI**: Served at `/docs` and documented in [docs/API_REFERENCE.md](docs/API_REFERENCE.md).
+- **WebSockets**: Exchange a Bearer JWT for a one-time Redis ticket via `POST /api/v1/ws/ticket`, then connect to `/api/v1/ws/runs/{run_id}?ticket=...&last_seq=...` for durable replay + live events.
 
-## Current tree and next checkpoint
+---
 
+## Testing & Benchmarks
+
+| Check | Verified Result |
+|---|---|
+| **Backend Pytest** (`TASKFLOWX_INTEGRATION=1`) | **74 passed** (`82%` statements / `62%` branches) |
+| **Backend Lint & Types** | `ruff format --check` (`105` files), `ruff check`, `mypy app` (`63` files, `0` issues) |
+| **Frontend Vitest & Build** | **18 passed** (`7` files, `69.89%` lines), `eslint` (`0` errors), `prettier --check`, `vite build` |
+| **Playwright E2E & A11y** | Diamond ETL tour (`12.9s`–`18.1s` Docker, `13.9s` K8s) + `axe-core` (`0` serious/critical) |
+| **API Burst (50 users, Docker)** | **84.68 req/s**, **320 ms p95**, `0%` failures (`scripts/locustfile.py`) |
+| **WebSocket Concurrency** | **50 / 50** connections succeeded (`1051.97 ms` p95 connect, `0` failed) |
+| **Crash Recovery** | `4.23s` Docker worker kill recovery; `3.85s` Kubernetes pod delete recovery |
+
+See [docs/FINAL_PERFORMANCE_REPORT.md](docs/FINAL_PERFORMANCE_REPORT.md).
+
+## Security Architecture
+- **Bandit**: `0` High findings (`4` Medium `B104` internal container health binds); **pip-audit**: `0` CVEs; **npm audit**: `0` CVEs; **Gitleaks**: `0` leaks; **Trivy Config**: `exit 0`.
+- **Container Blocker**: `taskflowx-frontend:latest` reduced from `101` to `10` Trivy findings, but **4 CRITICAL `nginx 1.30.6-r1` CVEs** remain until `nginxinc/nginx-unprivileged:stable-alpine` ships `1.30.7-r0`. Public production deployment is **BLOCKED** until resolved. See [docs/FINAL_SECURITY_REPORT.md](docs/FINAL_SECURITY_REPORT.md).
+
+## Known Limitations & Roadmap
+- HPA/KEDA runtime autoscaling and remote GitHub Actions execution are **NOT RUN** locally.
+- See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md) and [docs/FUTURE_ROADMAP.md](docs/FUTURE_ROADMAP.md).
+
+## Project Structure
 ```text
 TaskFlowX/
-  README.md, MASTER_PROMPT.md, .env.example, .gitignore, Makefile, compose.yaml
-  docs/                  original specifications + IMPLEMENTATION_STATUS.md
-  backend/
-    app/main.py          FastAPI factory, lifespan, health routes, request metadata
-    app/core/            settings, logging, health probes, deferred-process helper
-    app/{scheduler,messaging,worker,events}/  explicit future-phase entrypoints
-    migrations/          Alembic environment/template; no domain revisions yet
-    tests/{unit,integration}/
-    Dockerfile, pyproject.toml, uv.lock, requirements.lock, alembic.ini
-  frontend/
-    src/{api,tests}/      live health client and component tests
-    src/App.tsx, src/main.tsx, src/styles.css
-    Dockerfile, nginx.conf, package.json, package-lock.json, tool configuration
-  scripts/               init_env.py and health-only smoke_test.py
+├── .github/workflows/       # CI, Docker build, and Helm deploy workflows
+├── backend/                 # FastAPI, SQLAlchemy 2.0, Alembic, Scheduler, Dispatcher, Workers
+├── docs/                    # Architecture, TDD, ADRs, Reports, Career/Interview Docs
+│   ├── assets/              # Branding SVGs (logo-dark, logo-light, favicon, banner)
+│   └── screenshots/         # 21 Playwright-captured application screenshots
+├── examples/                # Sample DAG JSON definitions (incl. portfolio_demo_workflow.json)
+├── frontend/                # React 19, TypeScript, Vite, React Flow, Vitest, Playwright
+├── infrastructure/          # Helm chart, Prometheus, Grafana, Alertmanager, Loki, Alloy
+├── reports/                 # Coverage, load test, benchmark, and security scan artifacts
+└── scripts/                 # Demo, backup/restore, load test, and K8s PowerShell scripts
 ```
 
-The full tree in `docs/02_PROJECT_TREE.md` is the target, not a completed-file checklist.
-No empty model/API modules, fabricated dashboard features, Kubernetes manifests or CI jobs
-were added ahead of their phases. To inspect deferred entrypoints, run
-`python -m app.scheduler.main`, `python -m app.messaging.dispatcher`,
-`python -m app.worker.main` or `python -m app.events.relay` from the backend environment;
-each exits 2 with the appropriate phase reference. They are not Compose services yet.
-
-Next: Phase 04, PostgreSQL models and migrations. This delivery stops at the Phase 03 checkpoint.
-
-Implementation references: [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/events/),
-[Vite setup](https://vite.dev/guide/), and
-[Compose startup dependencies](https://docs.docker.com/compose/how-tos/startup-order/).
+## License & Author
+- **License**: No open-source license has been formally assigned yet; a license decision is required before redistribution (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+- **Author**: Shubham Sharma — [GitHub (`developershubham01/TaskFlowX`)](https://github.com/developershubham01/TaskFlowX)
+- **Portfolio & Career Docs**: [docs/PORTFOLIO_DESCRIPTION.md](docs/PORTFOLIO_DESCRIPTION.md) · [docs/RESUME_DESCRIPTION.md](docs/RESUME_DESCRIPTION.md) · [docs/INTERVIEW_QUESTIONS_AND_ANSWERS.md](docs/INTERVIEW_QUESTIONS_AND_ANSWERS.md)

@@ -1,0 +1,11 @@
+// Optional Grafana Alloy configuration (activated via Docker Compose 'logging' profile).
+// Note: Does not mount /var/run/docker.sock by default to preserve least-privilege security.
+logging {
+  level = "info"
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

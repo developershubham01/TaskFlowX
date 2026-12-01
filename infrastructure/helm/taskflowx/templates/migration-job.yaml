@@ -1,0 +1,52 @@
+{{- if .Values.migration.enabled }}
+{{- $full := include "taskflowx.fullname" . -}}
+{{- $backendImg := printf "%s:%s" .Values.images.backend.repository .Values.images.backend.tag -}}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ $full }}-migrate-{{ .Release.Revision }}
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: migrate
+  annotations:
+    {{- if .Values.localDependencies.enabled }}
+    "helm.sh/hook": post-install,post-upgrade
+    {{- else }}
+    "helm.sh/hook": pre-install,pre-upgrade
+    {{- end }}
+    "helm.sh/hook-weight": "-5"
+    "helm.sh/hook-delete-policy": before-hook-creation
+spec:
+  backoffLimit: {{ .Values.migration.backoffLimit }}
+  activeDeadlineSeconds: {{ .Values.migration.activeDeadlineSeconds }}
+  ttlSecondsAfterFinished: 600
+  template:
+    metadata:
+      labels:
+        {{- include "taskflowx.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migrate
+    spec:
+      serviceAccountName: {{ $full }}-app
+      securityContext:
+        {{- include "taskflowx.podSecurityContext" . | nindent 8 }}
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ $backendImg }}
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          command: ["alembic", "upgrade", "head"]
+          securityContext:
+            {{- include "taskflowx.containerSecurityContext" . | nindent 12 }}
+          envFrom:
+            - configMapRef:
+                name: {{ $full }}-config
+            - secretRef:
+                name: {{ .Values.existingSecretName }}
+          resources:
+            requests:
+              cpu: 100m
+              memory: 192Mi
+            limits:
+              cpu: 500m
+              memory: 384Mi
+{{- end }}

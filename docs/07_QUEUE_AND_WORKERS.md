@@ -11,3 +11,15 @@ Run three workers using Compose scaling (no fixed container_name or conflicting 
 
 ## Prompt
 Implement phase 07 using the transactional outbox and fencing design from docs 01/06. Create broker topology, dispatcher and worker entrypoints. Run real RabbitMQ/PostgreSQL integration and failure tests; document any unavailable checks.
+
+---
+
+## Implemented in Phase 07
+
+- **RabbitMQ Topology**: [RABBITMQ_ARCHITECTURE.md](RABBITMQ_ARCHITECTURE.md) (`backend/app/messaging/topology.py`, `backend/app/messaging/broker.py`)
+- **Outbox Dispatcher**: [OUTBOX_DISPATCHER.md](OUTBOX_DISPATCHER.md) (`backend/app/messaging/dispatcher.py`)
+- **Worker Engine & Executor**: [DISTRIBUTED_WORKER_ENGINE.md](DISTRIBUTED_WORKER_ENGINE.md) (`backend/app/worker/service.py`, `backend/app/worker/executor.py`, `backend/app/worker/main.py`)
+- **Secure Task Registry**: [TASK_REGISTRY.md](TASK_REGISTRY.md) (`backend/app/worker/registry.py`, `backend/app/worker/tasks/*.py`)
+- **Heartbeats, Leases & Fencing**: [WORKER_HEARTBEAT_AND_LEASES.md](WORKER_HEARTBEAT_AND_LEASES.md), [IDEMPOTENCY_AND_FENCING.md](IDEMPOTENCY_AND_FENCING.md)
+- **Retries & DLQ**: [RETRY_AND_DEAD_LETTER_QUEUE.md](RETRY_AND_DEAD_LETTER_QUEUE.md) (`dead_letter_events` in `f5297350c233`)
+- **Scaling & Testing**: [WORKER_SCALING_GUIDE.md](WORKER_SCALING_GUIDE.md), [EXECUTION_TESTING_GUIDE.md](EXECUTION_TESTING_GUIDE.md)

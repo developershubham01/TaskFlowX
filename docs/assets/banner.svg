@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" fill="none">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="50%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg-grad)"/>
+  <rect width="1200" height="300" rx="18" fill="url(#grid)" opacity="0.45"/>
+  <rect x="0" y="294" width="1200" height="6" rx="3" fill="url(#accent)"/>
+
+  <!-- Left Branding -->
+  <text x="72" y="122" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="60" font-weight="800" fill="#F8FAFC">TaskFlow<tspan fill="#38BDF8">X</tspan></text>
+  <text x="74" y="164" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#CBD5E1">Distributed DAG Task Scheduling &amp; Workflow Automation Platform</text>
+  <text x="74" y="205" font-family="JetBrains Mono, Consolas, monospace" font-size="14" fill="#94A3B8">FastAPI  •  PostgreSQL  •  RabbitMQ  •  Redis  •  React Flow  •  Kubernetes</text>
+
+  <!-- Right Diamond DAG Graphic -->
+  <g transform="translate(820, 48)">
+    <rect x="0" y="0" width="320" height="204" rx="16" fill="#0B1220" stroke="#334155" stroke-width="1.5"/>
+    <path d="M58 102 L145 50 M58 102 L145 154 M145 50 L230 102 M145 154 L230 102 M230 102 L280 102" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="58" cy="102" r="14" fill="#6366F1" stroke="#A5B4FC" stroke-width="2"/>
+    <circle cx="145" cy="50" r="14" fill="#06B6D4" stroke="#67E8F9" stroke-width="2"/>
+    <circle cx="145" cy="154" r="14" fill="#06B6D4" stroke="#67E8F9" stroke-width="2"/>
+    <circle cx="230" cy="102" r="14" fill="#10B981" stroke="#6EE7B7" stroke-width="2"/>
+    <circle cx="280" cy="102" r="10" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/>
+    <text x="42" y="132" font-family="monospace" font-size="11" fill="#CBD5E1">ingest</text>
+    <text x="122" y="28" font-family="monospace" font-size="11" fill="#CBD5E1">branch_a</text>
+    <text x="122" y="184" font-family="monospace" font-size="11" fill="#CBD5E1">branch_b</text>
+    <text x="218" y="132" font-family="monospace" font-size="11" fill="#CBD5E1">join</text>
+  </g>
+</svg>

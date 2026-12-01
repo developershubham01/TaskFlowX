@@ -1,0 +1,14 @@
+{
+  "name": "Retry Policy Pipeline",
+  "description": "Demonstrates max_attempts, retry_backoff_seconds, and timeout_seconds",
+  "publish": true,
+  "dag_definition": {
+    "nodes": [
+      {"node_key": "flaky_fetch", "display_name": "Flaky External Fetch", "task_type": "demo.fetch", "priority": "HIGH", "max_attempts": 5, "retry_backoff_seconds": 10, "timeout_seconds": 60},
+      {"node_key": "persist_result", "display_name": "Persist Result", "task_type": "demo.store", "priority": "NORMAL", "max_attempts": 3, "retry_backoff_seconds": 5}
+    ],
+    "edges": [
+      {"upstream_node_key": "flaky_fetch", "downstream_node_key": "persist_result"}
+    ]
+  }
+}

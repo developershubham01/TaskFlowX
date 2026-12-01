@@ -1,0 +1,12 @@
+apiVersion: v2
+name: taskflowx
+description: Distributed task scheduling, DAG workflow orchestration, and real-time monitoring platform
+type: application
+version: 0.3.0
+appVersion: "0.3.0"
+keywords:
+  - taskflowx
+  - workflow
+  - dag
+  - fastapi
+  - react

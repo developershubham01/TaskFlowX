@@ -1,0 +1,49 @@
+environment: production
+logLevel: INFO
+
+config:
+  corsOrigins: '["https://taskflowx.example.com"]'
+  cookieSecure: "true"
+
+api:
+  replicas: 3
+  autoscaling:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+
+scheduler:
+  replicas: 1
+
+dispatcher:
+  replicas: 2
+
+worker:
+  replicas: 4
+  keda:
+    enabled: true
+    minReplicaCount: 3
+    maxReplicaCount: 20
+
+eventRelay:
+  replicas: 2
+
+frontend:
+  replicas: 2
+
+localDependencies:
+  enabled: false
+
+ingress:
+  enabled: true
+  host: taskflowx.example.com
+  tls:
+    enabled: true
+    secretName: taskflowx-prod-tls
+
+monitoring:
+  serviceMonitor:
+    enabled: true
+
+resourceQuota:
+  enabled: true

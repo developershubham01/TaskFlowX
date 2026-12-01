@@ -1,0 +1,14 @@
+{
+  "name": "Priority Tiered Pipeline",
+  "description": "Demonstrates CRITICAL, HIGH, NORMAL, and LOW priority root tasks",
+  "publish": true,
+  "dag_definition": {
+    "nodes": [
+      {"node_key": "alert_check", "display_name": "Critical Alert Check", "task_type": "demo.alert", "priority": "CRITICAL"},
+      {"node_key": "billing_sync", "display_name": "High Billing Sync", "task_type": "demo.billing", "priority": "HIGH"},
+      {"node_key": "metrics_rollup", "display_name": "Normal Metrics Rollup", "task_type": "demo.metrics", "priority": "NORMAL"},
+      {"node_key": "archive_logs", "display_name": "Low Archive Logs", "task_type": "demo.archive", "priority": "LOW"}
+    ],
+    "edges": []
+  }
+}

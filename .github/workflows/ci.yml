@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: taskflowx
+          POSTGRES_PASSWORD: ci-postgres-password
+          POSTGRES_DB: taskflowx
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U taskflowx -d taskflowx"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+      rabbitmq:
+        image: rabbitmq:4-management-alpine
+        env:
+          RABBITMQ_DEFAULT_USER: taskflowx
+          RABBITMQ_DEFAULT_PASS: ci-rabbitmq-password
+        ports: ["5672:5672"]
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q check_running"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --locked --python 3.12
+      - run: uv run --locked python -m ruff check . ../scripts
+      - run: uv run --locked python -m ruff format --check . ../scripts
+      - run: uv run --locked python -m mypy app
+      - name: Run migrations and full test suite
+        env:
+          TASKFLOWX_INTEGRATION: "1"
+          TASKFLOWX_DATABASE_URL: postgresql+psycopg://taskflowx:ci-postgres-password@127.0.0.1:5432/taskflowx
+          TASKFLOWX_RABBITMQ_URL: amqp://taskflowx:ci-rabbitmq-password@127.0.0.1:5672/
+          TASKFLOWX_REDIS_URL: redis://127.0.0.1:6379/0
+        run: |
+          uv run --locked python -m alembic upgrade head
+          uv run --locked python -m pytest -q --cov=app --cov-branch --cov-report=xml:../reports/backend_coverage/coverage.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backend-coverage
+          path: reports/backend_coverage/
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm test -- --coverage
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-dist
+          path: frontend/dist/
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: cd backend && uv sync --locked --python 3.12 && uv run --locked python -m bandit -r app -ll
+      - run: cd backend && uv run --locked python -m pip_audit
+      - run: cd frontend && npm ci && npm audit --omit=dev
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: azure/setup-helm@v4
+      - run: |
+          helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-development.yaml
+          helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-staging.yaml
+          helm lint infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-production.yaml
+          helm template taskflowx infrastructure/helm/taskflowx -f infrastructure/helm/taskflowx/values-production.yaml > /tmp/rendered.yaml
+      - uses: aquasecurity/trivy-action@0.29.0
+        with:
+          scan-type: config
+          scan-ref: infrastructure/helm/taskflowx

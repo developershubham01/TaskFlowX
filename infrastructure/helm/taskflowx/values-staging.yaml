@@ -1,0 +1,31 @@
+environment: staging
+logLevel: INFO
+
+config:
+  corsOrigins: '["https://staging.taskflowx.example.com"]'
+  cookieSecure: "true"
+
+api:
+  replicas: 2
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 4
+
+worker:
+  replicas: 3
+  keda:
+    enabled: true
+    minReplicaCount: 2
+    maxReplicaCount: 8
+
+ingress:
+  enabled: true
+  host: staging.taskflowx.example.com
+  tls:
+    enabled: true
+    secretName: taskflowx-staging-tls
+
+monitoring:
+  serviceMonitor:
+    enabled: true

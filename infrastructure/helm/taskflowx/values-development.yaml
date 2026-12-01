@@ -1,0 +1,48 @@
+environment: development
+logLevel: DEBUG
+
+images:
+  backend:
+    repository: taskflowx-api
+    tag: latest
+  frontend:
+    repository: taskflowx-frontend
+    tag: latest
+
+config:
+  corsOrigins: '["http://localhost:5173","http://127.0.0.1:5173","http://taskflowx.local"]'
+  cookieSecure: "false"
+  workerConcurrency: "4"
+
+api:
+  replicas: 1
+  autoscaling:
+    enabled: false
+
+worker:
+  replicas: 2
+  hpa:
+    enabled: false
+  keda:
+    enabled: false
+
+frontend:
+  replicas: 1
+
+localDependencies:
+  enabled: true
+  postgres:
+    storageSize: 2Gi
+  rabbitmq:
+    storageSize: 1Gi
+  redis:
+    storageSize: 1Gi
+
+ingress:
+  enabled: true
+  host: taskflowx.local
+  tls:
+    enabled: false
+
+networkPolicy:
+  enabled: true

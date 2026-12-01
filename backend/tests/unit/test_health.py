@@ -95,8 +95,18 @@ def test_cors_restricts_origins():
 
 
 def test_production_hides_openapi():
+    from pydantic import SecretStr
+
     with TestClient(
-        create_app(Settings(environment="production", _env_file=None), probes())
+        create_app(
+            Settings(
+                environment="production",
+                jwt_secret_key=SecretStr("prod-test-jwt-secret-key-32bytes-min"),
+                cookie_secure=True,
+                _env_file=None,
+            ),
+            probes(),
+        )
     ) as client:
         assert client.get("/docs").status_code == 404
         assert client.get("/openapi.json").status_code == 404

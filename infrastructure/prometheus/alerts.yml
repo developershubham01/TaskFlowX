@@ -1,0 +1,102 @@
+groups:
+  - name: taskflowx_availability
+    rules:
+      - alert: ApiUnavailable
+        expr: up{job="taskflowx-api"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "TaskFlowX API is down"
+
+      - alert: SchedulerUnavailable
+        expr: up{job="taskflowx-scheduler"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "TaskFlowX Scheduler is down"
+
+      - alert: DispatcherUnavailable
+        expr: up{job="taskflowx-dispatcher"} == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "TaskFlowX Outbox Dispatcher is down"
+
+      - alert: EventRelayUnavailable
+        expr: up{job="taskflowx-event-relay"} == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "TaskFlowX Event Relay is down"
+
+      - alert: NoActiveWorkers
+        expr: count(up{job="taskflowx-worker"} == 1) == 0 or absent(up{job="taskflowx-worker"})
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "No active TaskFlowX workers"
+
+      - alert: DatabaseUnavailable
+        expr: pg_up == 0
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "PostgreSQL is unreachable"
+
+      - alert: RedisUnavailable
+        expr: redis_up == 0
+        for: 30s
+        labels: {severity: warning}
+        annotations:
+          summary: "Redis is unreachable (degraded mode)"
+
+  - name: taskflowx_execution_and_queues
+    rules:
+      - alert: HighTaskFailureRate
+        expr: increase(taskflowx_worker_tasks_failed_total[5m]) > 10
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "High task failure rate (>10 in 5m)"
+
+      - alert: ExcessiveTaskRetryRate
+        expr: increase(taskflowx_worker_tasks_retried_total[5m]) > 20
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Excessive task retry rate (>20 in 5m)"
+
+      - alert: RabbitMQQueueBacklog
+        expr: sum(rabbitmq_queue_messages_ready) > 500
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "RabbitMQ queue backlog exceeds 500 messages"
+
+      - alert: DeadLetterQueueGrowth
+        expr: increase(taskflowx_worker_dead_lettered_total[5m]) > 0 or rabbitmq_queue_messages{queue="taskflowx.tasks.dead"} > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Dead-letter queue has new messages"
+
+      - alert: ExcessiveApiLatency
+        expr: histogram_quantile(0.95, sum(rate(taskflowx_api_http_request_duration_seconds_bucket[5m])) by (le)) > 1.0
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "API p95 latency exceeds 1s"
+
+      - alert: ExpiredWorkerLeases
+        expr: increase(taskflowx_worker_stale_fenced_total[5m]) > 3
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Multiple stale worker attempts fenced"
+
+      - alert: ExcessivePendingOutboxEvents
+        expr: increase(taskflowx_dispatcher_publish_failures_total[5m]) > 5
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Outbox dispatcher experiencing publish failures"

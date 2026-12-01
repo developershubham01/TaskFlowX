@@ -1,0 +1,26 @@
+[
+  {
+    "workers": 1,
+    "runs": 3,
+    "total_tasks": 18,
+    "elapsed_seconds": 4.84,
+    "tasks_per_second": 3.72,
+    "failed_runs": 0
+  },
+  {
+    "workers": 2,
+    "runs": 3,
+    "total_tasks": 18,
+    "elapsed_seconds": 5.22,
+    "tasks_per_second": 3.45,
+    "failed_runs": 0
+  },
+  {
+    "workers": 3,
+    "runs": 3,
+    "total_tasks": 18,
+    "elapsed_seconds": 4.94,
+    "tasks_per_second": 3.64,
+    "failed_runs": 0
+  }
+]

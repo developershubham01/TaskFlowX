@@ -1,93 +1,95 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import App from '../App';
+import { useAuthStore } from '../stores/authStore';
 
-const healthy = {
-  status: 'ready',
-  dependencies: { postgresql: 'up', rabbitmq: 'up', redis: 'up' },
-};
 const response = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status });
-
-describe('service health', () => {
-  it('shows loading then real dependency status', async () => {
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(response(healthy)));
-    render(<App />);
-    expect(screen.getByRole('status')).toHaveTextContent('Checking services');
-    expect(await screen.findByText('Services ready')).toBeInTheDocument();
-    expect(screen.getAllByText('Available')).toHaveLength(3);
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
   });
 
-  it('handles a dependency outage reported with HTTP 503', async () => {
+describe('App routing & auth bootstrap', () => {
+  it('redirects unauthenticated users to login when refresh fails', async () => {
+    useAuthStore.getState().clearSession();
+    useAuthStore.getState().setInitializing(true);
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue(
-        response(
-          {
-            ...healthy,
-            status: 'not_ready',
-            dependencies: { ...healthy.dependencies, postgresql: 'down' },
-          },
-          503,
-        ),
+      vi.fn().mockResolvedValue(response({ detail: 'Missing cookie' }, 401)),
+    );
+
+    render(<App />);
+    expect(
+      await screen.findByText(
+        'Sign in to your workspace',
+        {},
+        { timeout: 4000 },
       ),
-    );
-    render(<App />);
-    expect(await screen.findByText('Services unavailable')).toBeInTheDocument();
-    expect(screen.getByText('Unavailable')).toBeInTheDocument();
-  });
-
-  it('explains degraded Redis', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        response({
-          ...healthy,
-          status: 'degraded',
-          dependencies: { ...healthy.dependencies, redis: 'down' },
-        }),
-      ),
-    );
-    render(<App />);
-    expect(await screen.findByText('Service degraded')).toBeInTheDocument();
-    expect(
-      screen.getByText(/caching and notifications are degraded/),
     ).toBeInTheDocument();
   });
 
-  it('recovers from a network failure on explicit refresh', async () => {
-    const fetch = vi
-      .fn()
-      .mockRejectedValueOnce(new Error('offline'))
-      .mockResolvedValueOnce(response(healthy));
-    vi.stubGlobal('fetch', fetch);
+  it('restores session via refresh + /auth/me and loads Overview', async () => {
+    window.history.pushState({}, '', '/overview');
+    useAuthStore.getState().clearSession();
+    useAuthStore.getState().setInitializing(true);
+
+    const fetchMock = vi.fn((input: RequestInfo | URL) => {
+      const url = String(input);
+      if (url.endsWith('/api/v1/auth/refresh')) {
+        return Promise.resolve(
+          response({
+            access_token: 'tok-123',
+            refresh_token: null,
+            token_type: 'bearer',
+            expires_in: 900,
+            user: {
+              id: 'u1',
+              email: 'admin@taskflowx.local',
+              username: 'admin',
+              full_name: 'Admin User',
+              is_active: true,
+              is_superuser: false,
+              created_at: new Date().toISOString(),
+            },
+          }),
+        );
+      }
+      if (url.endsWith('/api/v1/auth/me')) {
+        return Promise.resolve(
+          response({
+            id: 'u1',
+            email: 'admin@taskflowx.local',
+            username: 'admin',
+            full_name: 'Admin User',
+            is_active: true,
+            is_superuser: false,
+            created_at: new Date().toISOString(),
+          }),
+        );
+      }
+      if (url.endsWith('/api/v1/workspaces')) {
+        return Promise.resolve(response([]));
+      }
+      if (url.includes('/api/v1/notifications')) {
+        return Promise.resolve(response([]));
+      }
+      if (url.endsWith('/health/ready')) {
+        return Promise.resolve(
+          response({
+            status: 'ready',
+            dependencies: { postgresql: 'up', rabbitmq: 'up', redis: 'up' },
+          }),
+        );
+      }
+      return Promise.resolve(
+        response({ workspaces_count: 0, runs: {}, tasks: {} }),
+      );
+    });
+    vi.stubGlobal('fetch', fetchMock);
+
     render(<App />);
     expect(
-      await screen.findByText(/Unable to reach the API/),
+      await screen.findByText('Workspace Overview', {}, { timeout: 10_000 }),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Refresh status' }));
-    expect(await screen.findByText('Services ready')).toBeInTheDocument();
-    expect(fetch).toHaveBeenCalledTimes(2);
-  });
-
-  it('does not display malformed responses as healthy', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(response({ status: 'ready' })),
-    );
-    render(<App />);
-    expect(
-      await screen.findByText(/Unable to reach the API/),
-    ).toBeInTheDocument();
-  });
-
-  it('aborts in-flight requests when unmounted', async () => {
-    const fetch = vi.fn().mockImplementation(() => new Promise(() => {}));
-    vi.stubGlobal('fetch', fetch);
-    const { unmount } = render(<App />);
-    await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
-    const signal = fetch.mock.calls[0][1].signal as AbortSignal;
-    unmount();
-    expect(signal.aborted).toBe(true);
-  });
+  }, 15_000);
 });

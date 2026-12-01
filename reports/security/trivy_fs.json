@@ -1,0 +1,1736 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ReportID": "01a23282-0ee6-7672-910e-0177b5c4bdc1",
+  "CreatedAt": "2026-12-01T16:48:34.022426818Z",
+  "ArtifactName": "/scan",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "package-lock.json",
+      "Class": "lang-pkgs",
+      "Type": "npm",
+      "Packages": [
+        {
+          "ID": "@hookform/resolvers@7.0.10",
+          "Name": "@hookform/resolvers",
+          "Identifier": {
+            "PURL": "pkg:npm/%40hookform/resolvers@7.0.10",
+            "UID": "64cecb57a75f21f8"
+          },
+          "Version": "7.0.10",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@standard-schema/spec@1.1.0",
+            "@standard-schema/utils@0.3.0",
+            "react-hook-form@7.92.0",
+            "zod@4.6.7"
+          ],
+          "Locations": [
+            {
+              "StartLine": 507,
+              "EndLine": 612
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/react-query@5.108.4",
+          "Name": "@tanstack/react-query",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/react-query@5.108.4",
+            "UID": "534a736de36b9eef"
+          },
+          "Version": "5.108.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@tanstack/query-core@5.108.4",
+            "@types/react@19.3.3",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1485,
+              "EndLine": 1506
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/react-virtual@3.14.31",
+          "Name": "@tanstack/react-virtual",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/react-virtual@3.14.31",
+            "UID": "252554d82016dc6c"
+          },
+          "Version": "3.14.31",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@tanstack/virtual-core@3.19.16",
+            "react-dom@19.3.1",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1507,
+              "EndLine": 1523
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react@19.3.3",
+          "Name": "@types/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react@19.3.3",
+            "UID": "366628d03ce6e53"
+          },
+          "Version": "19.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "csstype@3.2.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1794,
+              "EndLine": 1803
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/react-dom@19.3.0",
+          "Name": "@types/react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/react-dom@19.3.0",
+            "UID": "d95525ac52782302"
+          },
+          "Version": "19.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.3.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1804,
+              "EndLine": 1813
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@xyflow/react@13.0.3",
+          "Name": "@xyflow/react",
+          "Identifier": {
+            "PURL": "pkg:npm/%40xyflow/react@13.0.3",
+            "UID": "60ceec2dc4259fd8"
+          },
+          "Version": "13.0.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react-dom@19.3.0",
+            "@types/react@19.3.3",
+            "@xyflow/system@1.0.1",
+            "classcat@5.0.5",
+            "react-compiler-runtime@1.0.0",
+            "react-dom@19.3.1",
+            "react@19.3.1",
+            "zustand@5.1.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2189,
+              "EndLine": 2217
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "dagre@0.8.5",
+          "Name": "dagre",
+          "Identifier": {
+            "PURL": "pkg:npm/dagre@0.8.5",
+            "UID": "cfdb287bf1de99ec"
+          },
+          "Version": "0.8.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "graphlib@2.1.8",
+            "lodash@4.18.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2719,
+              "EndLine": 2728
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lucide-react@1.85.0",
+          "Name": "lucide-react",
+          "Identifier": {
+            "PURL": "pkg:npm/lucide-react@1.85.0",
+            "UID": "93df876f63c231c6"
+          },
+          "Version": "1.85.0",
+          "Licenses": [
+            "ISC"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.3.3",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3862,
+              "EndLine": 3876
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react@19.3.1",
+          "Name": "react",
+          "Identifier": {
+            "PURL": "pkg:npm/react@19.3.1",
+            "UID": "c7b0f23b9c1fd4f2"
+          },
+          "Version": "19.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 4258,
+              "EndLine": 4266
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-dom@19.3.1",
+          "Name": "react-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-dom@19.3.1",
+            "UID": "1cc8040ec7632a2e"
+          },
+          "Version": "19.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react@19.3.1",
+            "scheduler@0.28.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4276,
+              "EndLine": 4287
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-hook-form@7.92.0",
+          "Name": "react-hook-form",
+          "Identifier": {
+            "PURL": "pkg:npm/react-hook-form@7.92.0",
+            "UID": "fd3700154871cacc"
+          },
+          "Version": "7.92.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.3.3",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4288,
+              "EndLine": 4309
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-router-dom@7.18.7",
+          "Name": "react-router-dom",
+          "Identifier": {
+            "PURL": "pkg:npm/react-router-dom@7.18.7",
+            "UID": "52db2cc098b5117"
+          },
+          "Version": "7.18.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "react-dom@19.3.1",
+            "react-router@7.18.7",
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4366,
+              "EndLine": 4381
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "recharts@3.11.3",
+          "Name": "recharts",
+          "Identifier": {
+            "PURL": "pkg:npm/recharts@3.11.3",
+            "UID": "d7dcdfa4e8ad7e9f"
+          },
+          "Version": "3.11.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@reduxjs/toolkit@2.16.0",
+            "@types/react@19.3.3",
+            "decimal.js-light@2.5.1",
+            "es-toolkit@1.53.2",
+            "eventemitter3@5.0.4",
+            "immer@11.2.14",
+            "react-dom@19.3.1",
+            "react-is@17.0.2",
+            "react-redux@9.3.1",
+            "react@19.3.1",
+            "reselect@5.2.0",
+            "tiny-invariant@1.3.3",
+            "use-sync-external-store@1.7.0",
+            "victory-vendor@38.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4382,
+              "EndLine": 4416
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "zod@4.6.7",
+          "Name": "zod",
+          "Identifier": {
+            "PURL": "pkg:npm/zod@4.6.7",
+            "UID": "b1d53e79ff7fcb3b"
+          },
+          "Version": "4.6.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 5134,
+              "EndLine": 5142
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "zustand@5.1.0",
+          "Name": "zustand",
+          "Identifier": {
+            "PURL": "pkg:npm/zustand@5.1.0",
+            "UID": "7db5079f8b00c780"
+          },
+          "Version": "5.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Relationship": "direct",
+          "DependsOn": [
+            "@types/react@19.3.3",
+            "immer@11.2.14",
+            "react@19.3.1",
+            "use-sync-external-store@1.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 5156,
+              "EndLine": 5184
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@reduxjs/toolkit@2.16.0",
+          "Name": "@reduxjs/toolkit",
+          "Identifier": {
+            "PURL": "pkg:npm/%40reduxjs/toolkit@2.16.0",
+            "UID": "ef8a91267746f28f"
+          },
+          "Version": "2.16.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@standard-schema/spec@1.1.0",
+            "@standard-schema/utils@0.3.0",
+            "@types/react@19.3.3",
+            "immer@11.2.14",
+            "react-redux@9.3.1",
+            "react@19.3.1",
+            "redux-thunk@3.1.0",
+            "redux@5.0.1",
+            "reselect@5.2.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 786,
+              "EndLine": 815
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@standard-schema/spec@1.1.0",
+          "Name": "@standard-schema/spec",
+          "Identifier": {
+            "PURL": "pkg:npm/%40standard-schema/spec@1.1.0",
+            "UID": "84c87f9a22657435"
+          },
+          "Version": "1.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1113,
+              "EndLine": 1118
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@standard-schema/utils@0.3.0",
+          "Name": "@standard-schema/utils",
+          "Identifier": {
+            "PURL": "pkg:npm/%40standard-schema/utils@0.3.0",
+            "UID": "704a65b1d2ad38b0"
+          },
+          "Version": "0.3.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1119,
+              "EndLine": 1124
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/query-core@5.108.4",
+          "Name": "@tanstack/query-core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/query-core@5.108.4",
+            "UID": "389231941cd4abde"
+          },
+          "Version": "5.108.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1475,
+              "EndLine": 1484
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@tanstack/virtual-core@3.19.16",
+          "Name": "@tanstack/virtual-core",
+          "Identifier": {
+            "PURL": "pkg:npm/%40tanstack/virtual-core@3.19.16",
+            "UID": "e5f8a1f6347f1cdb"
+          },
+          "Version": "3.19.16",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1524,
+              "EndLine": 1533
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-array@3.2.2",
+          "Name": "@types/d3-array",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-array@3.2.2",
+            "UID": "cc68675e37edb2ce"
+          },
+          "Version": "3.2.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1652,
+              "EndLine": 1657
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-color@3.1.3",
+          "Name": "@types/d3-color",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-color@3.1.3",
+            "UID": "2292bab6f099e995"
+          },
+          "Version": "3.1.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1658,
+              "EndLine": 1663
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-drag@3.0.7",
+          "Name": "@types/d3-drag",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-drag@3.0.7",
+            "UID": "bea73fcd79e66c6d"
+          },
+          "Version": "3.0.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-selection@3.0.13"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1664,
+              "EndLine": 1672
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-ease@3.0.2",
+          "Name": "@types/d3-ease",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-ease@3.0.2",
+            "UID": "87d842f74e683c55"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1673,
+              "EndLine": 1678
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-interpolate@3.0.4",
+          "Name": "@types/d3-interpolate",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-interpolate@3.0.4",
+            "UID": "d5b596cbdb39f115"
+          },
+          "Version": "3.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-color@3.1.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1679,
+              "EndLine": 1687
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-path@3.1.1",
+          "Name": "@types/d3-path",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-path@3.1.1",
+            "UID": "55ca6593a1ce7dd9"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1688,
+              "EndLine": 1693
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-scale@4.0.9",
+          "Name": "@types/d3-scale",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-scale@4.0.9",
+            "UID": "8128d69e74c54f52"
+          },
+          "Version": "4.0.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-time@3.0.4"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1694,
+              "EndLine": 1702
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-selection@3.0.13",
+          "Name": "@types/d3-selection",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-selection@3.0.13",
+            "UID": "f1b3285c9061f791"
+          },
+          "Version": "3.0.13",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1703,
+              "EndLine": 1708
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-shape@3.2.0",
+          "Name": "@types/d3-shape",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-shape@3.2.0",
+            "UID": "fe3a6098df504084"
+          },
+          "Version": "3.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-path@3.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1709,
+              "EndLine": 1717
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-time@3.0.4",
+          "Name": "@types/d3-time",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-time@3.0.4",
+            "UID": "f3197cfd12c76b0e"
+          },
+          "Version": "3.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1718,
+              "EndLine": 1723
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-timer@3.0.2",
+          "Name": "@types/d3-timer",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-timer@3.0.2",
+            "UID": "605460ce55b2bbf0"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1724,
+              "EndLine": 1729
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-transition@3.0.9",
+          "Name": "@types/d3-transition",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-transition@3.0.9",
+            "UID": "9d9a2e31fed9678b"
+          },
+          "Version": "3.0.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-selection@3.0.13"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1730,
+              "EndLine": 1738
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/d3-zoom@3.0.9",
+          "Name": "@types/d3-zoom",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/d3-zoom@3.0.9",
+            "UID": "c8436907cbb9596a"
+          },
+          "Version": "3.0.9",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-interpolate@3.0.4",
+            "@types/d3-selection@3.0.13"
+          ],
+          "Locations": [
+            {
+              "StartLine": 1739,
+              "EndLine": 1748
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@types/use-sync-external-store@0.0.6",
+          "Name": "@types/use-sync-external-store",
+          "Identifier": {
+            "PURL": "pkg:npm/%40types/use-sync-external-store@0.0.6",
+            "UID": "1cf1e0bcd0efe551"
+          },
+          "Version": "0.0.6",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 1814,
+              "EndLine": 1819
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "@xyflow/system@1.0.1",
+          "Name": "@xyflow/system",
+          "Identifier": {
+            "PURL": "pkg:npm/%40xyflow/system@1.0.1",
+            "UID": "54ca29b435f6a8b9"
+          },
+          "Version": "1.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-drag@3.0.7",
+            "@types/d3-interpolate@3.0.4",
+            "@types/d3-selection@3.0.13",
+            "@types/d3-transition@3.0.9",
+            "@types/d3-zoom@3.0.9",
+            "d3-drag@3.0.1",
+            "d3-interpolate@3.0.2",
+            "d3-selection@3.0.1",
+            "d3-zoom@3.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2218,
+              "EndLine": 2237
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "classcat@5.0.5",
+          "Name": "classcat",
+          "Identifier": {
+            "PURL": "pkg:npm/classcat@5.0.5",
+            "UID": "c9175fb940e19b46"
+          },
+          "Version": "5.0.5",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2477,
+              "EndLine": 2482
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "cookie@1.1.1",
+          "Name": "cookie",
+          "Identifier": {
+            "PURL": "pkg:npm/cookie@1.1.1",
+            "UID": "3c1f10f3bd505c6a"
+          },
+          "Version": "1.1.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2490,
+              "EndLine": 2502
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "csstype@3.2.4",
+          "Name": "csstype",
+          "Identifier": {
+            "PURL": "pkg:npm/csstype@3.2.4",
+            "UID": "d099a87a4029bd55"
+          },
+          "Version": "3.2.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2525,
+              "EndLine": 2531
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-array@3.2.5",
+          "Name": "d3-array",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-array@3.2.5",
+            "UID": "cd327dd4944ddc6b"
+          },
+          "Version": "3.2.5",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "internmap@2.0.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2532,
+              "EndLine": 2543
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-color@3.1.1",
+          "Name": "d3-color",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-color@3.1.1",
+            "UID": "dc01c2e141b63094"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2544,
+              "EndLine": 2552
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-dispatch@3.0.2",
+          "Name": "d3-dispatch",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-dispatch@3.0.2",
+            "UID": "65877bffb892b019"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2553,
+              "EndLine": 2561
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-drag@3.0.1",
+          "Name": "d3-drag",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-drag@3.0.1",
+            "UID": "27834fb3d128ccf2"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-dispatch@3.0.2",
+            "d3-selection@3.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2562,
+              "EndLine": 2574
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-ease@3.0.2",
+          "Name": "d3-ease",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-ease@3.0.2",
+            "UID": "80b47a011de0e8c4"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2575,
+              "EndLine": 2583
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-format@3.1.3",
+          "Name": "d3-format",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-format@3.1.3",
+            "UID": "fc557c43fe2bf526"
+          },
+          "Version": "3.1.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2584,
+              "EndLine": 2592
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-interpolate@3.0.2",
+          "Name": "d3-interpolate",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-interpolate@3.0.2",
+            "UID": "9c52984e0acc5a47"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-color@3.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2593,
+              "EndLine": 2604
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-path@3.1.1",
+          "Name": "d3-path",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-path@3.1.1",
+            "UID": "1dcad57544a90752"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2605,
+              "EndLine": 2613
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-scale@4.0.3",
+          "Name": "d3-scale",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-scale@4.0.3",
+            "UID": "c404d0756862097e"
+          },
+          "Version": "4.0.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-array@3.2.5",
+            "d3-format@3.1.3",
+            "d3-interpolate@3.0.2",
+            "d3-time-format@4.1.1",
+            "d3-time@3.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2614,
+              "EndLine": 2629
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-selection@3.0.1",
+          "Name": "d3-selection",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-selection@3.0.1",
+            "UID": "a5fc3b51e707fa23"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2630,
+              "EndLine": 2638
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-shape@3.2.1",
+          "Name": "d3-shape",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-shape@3.2.1",
+            "UID": "c924e134dfa3c204"
+          },
+          "Version": "3.2.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-path@3.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2639,
+              "EndLine": 2650
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-time@3.1.1",
+          "Name": "d3-time",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-time@3.1.1",
+            "UID": "d6188488b84aa46b"
+          },
+          "Version": "3.1.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-array@3.2.5"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2651,
+              "EndLine": 2662
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-time-format@4.1.1",
+          "Name": "d3-time-format",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-time-format@4.1.1",
+            "UID": "fd93a5f5fe110543"
+          },
+          "Version": "4.1.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-time@3.1.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2663,
+              "EndLine": 2674
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-timer@3.0.2",
+          "Name": "d3-timer",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-timer@3.0.2",
+            "UID": "94720f3328291c2c"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2675,
+              "EndLine": 2683
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-transition@3.0.2",
+          "Name": "d3-transition",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-transition@3.0.2",
+            "UID": "a3f49ded5c98c30"
+          },
+          "Version": "3.0.2",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-color@3.1.1",
+            "d3-dispatch@3.0.2",
+            "d3-ease@3.0.2",
+            "d3-interpolate@3.0.2",
+            "d3-selection@3.0.1",
+            "d3-timer@3.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2684,
+              "EndLine": 2702
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "d3-zoom@3.0.1",
+          "Name": "d3-zoom",
+          "Identifier": {
+            "PURL": "pkg:npm/d3-zoom@3.0.1",
+            "UID": "dadc270f5f0ee0a4"
+          },
+          "Version": "3.0.1",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "d3-dispatch@3.0.2",
+            "d3-drag@3.0.1",
+            "d3-interpolate@3.0.2",
+            "d3-selection@3.0.1",
+            "d3-transition@3.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 2703,
+              "EndLine": 2718
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "decimal.js-light@2.5.1",
+          "Name": "decimal.js-light",
+          "Identifier": {
+            "PURL": "pkg:npm/decimal.js-light@2.5.1",
+            "UID": "6d381a1120fdde2"
+          },
+          "Version": "2.5.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2768,
+              "EndLine": 2773
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "es-toolkit@1.53.2",
+          "Name": "es-toolkit",
+          "Identifier": {
+            "PURL": "pkg:npm/es-toolkit@1.53.2",
+            "UID": "121dd4e30b7698fa"
+          },
+          "Version": "1.53.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 2850,
+              "EndLine": 2861
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "eventemitter3@5.0.4",
+          "Name": "eventemitter3",
+          "Identifier": {
+            "PURL": "pkg:npm/eventemitter3@5.0.4",
+            "UID": "cc7ddc7a5048f7be"
+          },
+          "Version": "5.0.4",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3094,
+              "EndLine": 3099
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "graphlib@2.1.8",
+          "Name": "graphlib",
+          "Identifier": {
+            "PURL": "pkg:npm/graphlib@2.1.8",
+            "UID": "bf0f94e69b8560fb"
+          },
+          "Version": "2.1.8",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "lodash@4.18.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 3253,
+              "EndLine": 3261
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "immer@11.2.14",
+          "Name": "immer",
+          "Identifier": {
+            "PURL": "pkg:npm/immer@11.2.14",
+            "UID": "ef26d3138a8446ac"
+          },
+          "Version": "11.2.14",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3322,
+              "EndLine": 3331
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "internmap@2.0.3",
+          "Name": "internmap",
+          "Identifier": {
+            "PURL": "pkg:npm/internmap@2.0.3",
+            "UID": "fd8ca5bfdbaa0e4e"
+          },
+          "Version": "2.0.3",
+          "Licenses": [
+            "ISC"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3352,
+              "EndLine": 3360
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "lodash@4.18.1",
+          "Name": "lodash",
+          "Identifier": {
+            "PURL": "pkg:npm/lodash@4.18.1",
+            "UID": "a65d93c687e7128c"
+          },
+          "Version": "4.18.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 3846,
+              "EndLine": 3851
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-compiler-runtime@1.0.0",
+          "Name": "react-compiler-runtime",
+          "Identifier": {
+            "PURL": "pkg:npm/react-compiler-runtime@1.0.0",
+            "UID": "5cd738159af5c0bc"
+          },
+          "Version": "1.0.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4267,
+              "EndLine": 4275
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-is@17.0.2",
+          "Name": "react-is",
+          "Identifier": {
+            "PURL": "pkg:npm/react-is@17.0.2",
+            "UID": "7bff4913a287755b"
+          },
+          "Version": "17.0.2",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4310,
+              "EndLine": 4316
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-redux@9.3.1",
+          "Name": "react-redux",
+          "Identifier": {
+            "PURL": "pkg:npm/react-redux@9.3.1",
+            "UID": "9aeae88a39cad38f"
+          },
+          "Version": "9.3.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.3.3",
+            "@types/use-sync-external-store@0.0.6",
+            "react@19.3.1",
+            "redux@5.0.1",
+            "use-sync-external-store@1.7.0"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4317,
+              "EndLine": 4339
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "react-router@7.18.7",
+          "Name": "react-router",
+          "Identifier": {
+            "PURL": "pkg:npm/react-router@7.18.7",
+            "UID": "7c59f33b02032fa1"
+          },
+          "Version": "7.18.7",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/react@19.3.3",
+            "cookie@1.1.1",
+            "react-dom@19.3.1",
+            "react@19.3.1",
+            "set-cookie-parser@2.7.3"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4340,
+              "EndLine": 4365
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "redux@5.0.1",
+          "Name": "redux",
+          "Identifier": {
+            "PURL": "pkg:npm/redux@5.0.1",
+            "UID": "c80805156f844b42"
+          },
+          "Version": "5.0.1",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4431,
+              "EndLine": 4436
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "redux-thunk@3.1.0",
+          "Name": "redux-thunk",
+          "Identifier": {
+            "PURL": "pkg:npm/redux-thunk@3.1.0",
+            "UID": "10c52bc84b252198"
+          },
+          "Version": "3.1.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "redux@5.0.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4437,
+              "EndLine": 4445
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "reselect@5.2.0",
+          "Name": "reselect",
+          "Identifier": {
+            "PURL": "pkg:npm/reselect@5.2.0",
+            "UID": "ffdbfee75b488283"
+          },
+          "Version": "5.2.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4446,
+              "EndLine": 4451
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "scheduler@0.28.0",
+          "Name": "scheduler",
+          "Identifier": {
+            "PURL": "pkg:npm/scheduler@0.28.0",
+            "UID": "a25f109487949def"
+          },
+          "Version": "0.28.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4500,
+              "EndLine": 4505
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "set-cookie-parser@2.7.3",
+          "Name": "set-cookie-parser",
+          "Identifier": {
+            "PURL": "pkg:npm/set-cookie-parser@2.7.3",
+            "UID": "97eb28da6dba1759"
+          },
+          "Version": "2.7.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4516,
+              "EndLine": 4521
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "tiny-invariant@1.3.3",
+          "Name": "tiny-invariant",
+          "Identifier": {
+            "PURL": "pkg:npm/tiny-invariant@1.3.3",
+            "UID": "1ba6afa591e5f297"
+          },
+          "Version": "1.3.3",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "Locations": [
+            {
+              "StartLine": 4596,
+              "EndLine": 4601
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "use-sync-external-store@1.7.0",
+          "Name": "use-sync-external-store",
+          "Identifier": {
+            "PURL": "pkg:npm/use-sync-external-store@1.7.0",
+            "UID": "124369cee869eead"
+          },
+          "Version": "1.7.0",
+          "Licenses": [
+            "MIT"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "react@19.3.1"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4817,
+              "EndLine": 4825
+            }
+          ],
+          "AnalyzedBy": "npm"
+        },
+        {
+          "ID": "victory-vendor@38.1.1",
+          "Name": "victory-vendor",
+          "Identifier": {
+            "PURL": "pkg:npm/victory-vendor@38.1.1",
+            "UID": "4af752074ee401ec"
+          },
+          "Version": "38.1.1",
+          "Licenses": [
+            "MIT AND ISC AND BSD-3-Clause"
+          ],
+          "Indirect": true,
+          "Relationship": "indirect",
+          "DependsOn": [
+            "@types/d3-array@3.2.2",
+            "@types/d3-ease@3.0.2",
+            "@types/d3-interpolate@3.0.4",
+            "@types/d3-scale@4.0.9",
+            "@types/d3-shape@3.2.0",
+            "@types/d3-time@3.0.4",
+            "@types/d3-timer@3.0.2",
+            "d3-array@3.2.5",
+            "d3-ease@3.0.2",
+            "d3-interpolate@3.0.2",
+            "d3-scale@4.0.3",
+            "d3-shape@3.2.1",
+            "d3-time@3.1.1",
+            "d3-timer@3.0.2"
+          ],
+          "Locations": [
+            {
+              "StartLine": 4826,
+              "EndLine": 4847
+            }
+          ],
+          "AnalyzedBy": "npm"
+        }
+      ]
+    }
+  ]
+}

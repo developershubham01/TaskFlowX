@@ -12,3 +12,19 @@ Create/publish DAG through UI; trigger demo, observe branches in real time; relo
 
 ## Prompt
 Implement phase 09 using the existing API contracts. Build a functional dashboard rather than static mock UI. Verify with tests and document any incomplete features.
+
+## Implemented Phase 09 Status
+
+- **Frontend Stack**: React 19, TypeScript (strict), Vite 8, Tailwind CSS v4, React Router v7 (lazy routes), TanStack Query v5, Zustand, `@xyflow/react`, `dagre`, Recharts, React Hook Form + Zod, `@tanstack/react-virtual`, Vitest, and Playwright.
+- **Minimal Backend Extensions**: Added `GET /api/v1/task-types`, `GET /api/v1/workspaces/{workspace_id}/runs`, `GET /api/v1/runs/{run_id}/attempts`, `GET /api/v1/workspaces/{workspace_id}/schedules`, `GET /api/v1/workspaces/{workspace_id}/audit-logs`, and optional `position` persistence on `TaskNodeInput`.
+- **Detailed Phase 09 Documentation**:
+  - [FRONTEND_ARCHITECTURE.md](FRONTEND_ARCHITECTURE.md)
+  - [UI_DESIGN_SYSTEM.md](UI_DESIGN_SYSTEM.md)
+  - [WORKFLOW_BUILDER.md](WORKFLOW_BUILDER.md)
+  - [FRONTEND_AUTHENTICATION.md](FRONTEND_AUTHENTICATION.md)
+  - [WEBSOCKET_CLIENT.md](WEBSOCKET_CLIENT.md)
+  - [STATE_MANAGEMENT.md](STATE_MANAGEMENT.md)
+  - [FRONTEND_API_INTEGRATION.md](FRONTEND_API_INTEGRATION.md)
+  - [FRONTEND_TESTING_GUIDE.md](FRONTEND_TESTING_GUIDE.md)
+  - [USER_GUIDE.md](USER_GUIDE.md)
+  - [ACCESSIBILITY.md](ACCESSIBILITY.md)

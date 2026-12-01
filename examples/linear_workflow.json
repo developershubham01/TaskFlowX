@@ -1,0 +1,16 @@
+{
+  "name": "Linear ETL Pipeline",
+  "description": "Sequential 3-step pipeline: extract -> transform -> load",
+  "publish": true,
+  "dag_definition": {
+    "nodes": [
+      {"node_key": "extract", "display_name": "Extract Data", "task_type": "demo.extract", "priority": "NORMAL"},
+      {"node_key": "transform", "display_name": "Transform Data", "task_type": "demo.transform", "priority": "NORMAL"},
+      {"node_key": "load", "display_name": "Load Data", "task_type": "demo.load", "priority": "NORMAL"}
+    ],
+    "edges": [
+      {"upstream_node_key": "extract", "downstream_node_key": "transform"},
+      {"upstream_node_key": "transform", "downstream_node_key": "load"}
+    ]
+  }
+}

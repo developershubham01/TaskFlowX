@@ -1,0 +1,112 @@
+{{- $full := include "taskflowx.fullname" . -}}
+{{- if .Values.api.autoscaling.enabled }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $full }}-api-hpa
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $full }}-api
+  minReplicas: {{ .Values.api.autoscaling.minReplicas }}
+  maxReplicas: {{ .Values.api.autoscaling.maxReplicas }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 120
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.api.autoscaling.targetCPUUtilizationPercentage }}
+---
+{{- end }}
+{{- if and .Values.worker.hpa.enabled (not .Values.worker.keda.enabled) }}
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: {{ $full }}-worker-hpa
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $full }}-worker
+  minReplicas: {{ .Values.worker.hpa.minReplicas }}
+  maxReplicas: {{ .Values.worker.hpa.maxReplicas }}
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 180
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: {{ .Values.worker.hpa.targetCPUUtilizationPercentage }}
+{{- end }}
+{{- if .Values.worker.keda.enabled }}
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: {{ $full }}-rabbitmq-auth
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+spec:
+  secretTargetRef:
+    - parameter: host
+      name: {{ .Values.existingSecretName }}
+      key: TASKFLOWX_RABBITMQ_URL
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: {{ $full }}-worker-keda
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+spec:
+  scaleTargetRef:
+    name: {{ $full }}-worker
+  pollingInterval: {{ .Values.worker.keda.pollingInterval }}
+  cooldownPeriod: {{ .Values.worker.keda.cooldownPeriod }}
+  minReplicaCount: {{ .Values.worker.keda.minReplicaCount }}
+  maxReplicaCount: {{ .Values.worker.keda.maxReplicaCount }}
+  triggers:
+    - type: rabbitmq
+      authenticationRef:
+        name: {{ $full }}-rabbitmq-auth
+      metadata:
+        protocol: amqp
+        queueName: taskflowx.tasks.critical
+        mode: QueueLength
+        value: {{ .Values.worker.keda.queueLengthThreshold | quote }}
+    - type: rabbitmq
+      authenticationRef:
+        name: {{ $full }}-rabbitmq-auth
+      metadata:
+        protocol: amqp
+        queueName: taskflowx.tasks.high
+        mode: QueueLength
+        value: {{ .Values.worker.keda.queueLengthThreshold | quote }}
+    - type: rabbitmq
+      authenticationRef:
+        name: {{ $full }}-rabbitmq-auth
+      metadata:
+        protocol: amqp
+        queueName: taskflowx.tasks.normal
+        mode: QueueLength
+        value: {{ .Values.worker.keda.queueLengthThreshold | quote }}
+    - type: rabbitmq
+      authenticationRef:
+        name: {{ $full }}-rabbitmq-auth
+      metadata:
+        protocol: amqp
+        queueName: taskflowx.tasks.low
+        mode: QueueLength
+        value: {{ .Values.worker.keda.queueLengthThreshold | quote }}
+{{- end }}

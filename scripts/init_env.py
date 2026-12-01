@@ -8,6 +8,7 @@ def main() -> None:
     root = Path(__file__).resolve().parents[1]
     postgres_password = secrets.token_hex(24)
     rabbit_password = secrets.token_hex(24)
+    jwt_secret = secrets.token_hex(32)
     values = {
         "POSTGRES_PASSWORD": postgres_password,
         "RABBITMQ_DEFAULT_PASS": rabbit_password,
@@ -15,6 +16,7 @@ def main() -> None:
             f"postgresql+psycopg://taskflowx:{postgres_password}@127.0.0.1:5432/taskflowx"
         ),
         "TASKFLOWX_RABBITMQ_URL": f"amqp://taskflowx:{rabbit_password}@127.0.0.1:5672/",
+        "TASKFLOWX_JWT_SECRET_KEY": jwt_secret,
     }
     lines = (root / ".env.example").read_text(encoding="utf-8").splitlines()
     content = (

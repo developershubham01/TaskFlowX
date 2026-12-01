@@ -1,0 +1,145 @@
+environment: production
+logLevel: INFO
+
+namespace:
+  create: false
+  name: taskflowx
+
+imagePullPolicy: IfNotPresent
+
+images:
+  backend:
+    repository: ghcr.io/developershubham01/taskflowx-backend
+    tag: "0.3.0"
+  frontend:
+    repository: ghcr.io/developershubham01/taskflowx-frontend
+    tag: "0.3.0"
+
+existingSecretName: taskflowx-secrets
+
+config:
+  corsOrigins: '["https://taskflowx.example.com"]'
+  cookieSecure: "true"
+  healthTimeoutSeconds: "2"
+  workerConcurrency: "4"
+  workerPrefetchCount: "8"
+
+api:
+  replicas: 2
+  port: 8000
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  autoscaling:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+scheduler:
+  replicas: 1
+  healthPort: 8001
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+
+dispatcher:
+  replicas: 1
+  healthPort: 8002
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+
+worker:
+  replicas: 3
+  healthPort: 8003
+  terminationGracePeriodSeconds: 60
+  resources:
+    requests:
+      cpu: 250m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+  hpa:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 75
+  keda:
+    enabled: false
+    pollingInterval: 15
+    cooldownPeriod: 60
+    minReplicaCount: 2
+    maxReplicaCount: 10
+    queueLengthThreshold: "10"
+
+eventRelay:
+  replicas: 1
+  healthPort: 8004
+  resources:
+    requests:
+      cpu: 100m
+      memory: 192Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+
+frontend:
+  replicas: 2
+  port: 8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 250m
+      memory: 128Mi
+
+migration:
+  enabled: true
+  backoffLimit: 2
+  activeDeadlineSeconds: 300
+
+localDependencies:
+  enabled: false
+  postgres:
+    storageSize: 5Gi
+    image: postgres:17-alpine
+  rabbitmq:
+    storageSize: 2Gi
+    image: rabbitmq:4-management-alpine
+  redis:
+    storageSize: 2Gi
+    image: redis:8-alpine
+
+ingress:
+  enabled: true
+  className: nginx
+  host: taskflowx.example.com
+  tls:
+    enabled: true
+    secretName: taskflowx-tls
+
+networkPolicy:
+  enabled: true
+
+monitoring:
+  serviceMonitor:
+    enabled: false
+    interval: 15s
+
+resourceQuota:
+  enabled: false

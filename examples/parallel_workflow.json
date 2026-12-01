@@ -1,0 +1,13 @@
+{
+  "name": "Parallel Fan-Out Pipeline",
+  "description": "Three independent parallel tasks with zero dependencies",
+  "publish": true,
+  "dag_definition": {
+    "nodes": [
+      {"node_key": "ingest_orders", "display_name": "Ingest Orders", "task_type": "demo.ingest", "priority": "HIGH"},
+      {"node_key": "ingest_users", "display_name": "Ingest Users", "task_type": "demo.ingest", "priority": "NORMAL"},
+      {"node_key": "ingest_catalog", "display_name": "Ingest Catalog", "task_type": "demo.ingest", "priority": "LOW"}
+    ],
+    "edges": []
+  }
+}

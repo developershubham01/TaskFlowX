@@ -1,0 +1,47 @@
+{
+  "name": "Portfolio Diamond ETL Pipeline",
+  "description": "Reproducible 5-node diamond ETL DAG demonstrating parallel branch execution, join synchronization, and real Python worker tasks.",
+  "publish": true,
+  "dag_definition": {
+    "nodes": [
+      {
+        "node_key": "generate_data",
+        "display_name": "Generate Demo Data",
+        "task_type": "demo.generate_records",
+        "priority": "HIGH",
+        "config": { "record_count": 150 }
+      },
+      {
+        "node_key": "validate_records",
+        "display_name": "Validate Records",
+        "task_type": "demo.validate_records",
+        "priority": "NORMAL"
+      },
+      {
+        "node_key": "transform_records",
+        "display_name": "Transform Records",
+        "task_type": "demo.transform_records",
+        "priority": "NORMAL"
+      },
+      {
+        "node_key": "aggregate_store",
+        "display_name": "Aggregate and Store",
+        "task_type": "demo.aggregate_store",
+        "priority": "NORMAL"
+      },
+      {
+        "node_key": "generate_report",
+        "display_name": "Generate Report",
+        "task_type": "demo.generate_report",
+        "priority": "LOW"
+      }
+    ],
+    "edges": [
+      { "upstream_node_key": "generate_data", "downstream_node_key": "validate_records" },
+      { "upstream_node_key": "generate_data", "downstream_node_key": "transform_records" },
+      { "upstream_node_key": "validate_records", "downstream_node_key": "aggregate_store" },
+      { "upstream_node_key": "transform_records", "downstream_node_key": "aggregate_store" },
+      { "upstream_node_key": "aggregate_store", "downstream_node_key": "generate_report" }
+    ]
+  }
+}

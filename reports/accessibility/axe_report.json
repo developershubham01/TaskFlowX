@@ -1,0 +1,27 @@
+[
+  {
+    "route": "/login",
+    "violations": 0,
+    "seriousOrCritical": []
+  },
+  {
+    "route": "/overview",
+    "violations": 0,
+    "seriousOrCritical": []
+  },
+  {
+    "route": "/workflows",
+    "violations": 0,
+    "seriousOrCritical": []
+  },
+  {
+    "route": "/analytics",
+    "violations": 0,
+    "seriousOrCritical": []
+  },
+  {
+    "route": "/schedules",
+    "violations": 0,
+    "seriousOrCritical": []
+  }
+]

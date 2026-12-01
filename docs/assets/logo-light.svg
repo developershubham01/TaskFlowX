@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" fill="none">
+  <defs>
+    <linearGradient id="tfx-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0891B2"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#F8FAFC" stroke="url(#tfx-grad-light)" stroke-width="2.5"/>
+  <path d="M18 32L32 19M18 32L32 45M32 19L46 32M32 45L46 32" stroke="#0891B2" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="18" cy="32" r="4.5" fill="#4F46E5"/>
+  <circle cx="32" cy="19" r="4.5" fill="#0891B2"/>
+  <circle cx="32" cy="45" r="4.5" fill="#0891B2"/>
+  <circle cx="46" cy="32" r="4.5" fill="#059669"/>
+  <text x="74" y="38" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#0F172A">TaskFlow<tspan fill="#4F46E5">X</tspan></text>
+  <text x="75" y="53" font-family="Inter, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#475569">DISTRIBUTED DAG ORCHESTRATOR</text>
+</svg>

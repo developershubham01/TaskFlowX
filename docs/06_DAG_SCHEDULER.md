@@ -12,3 +12,15 @@ Cycle/invalid graph tests; fork/join ordering; independent branch behavior after
 
 ## Prompt
 Implement phase 06 from the architecture and this file. Build the scheduler rather than calling Celery/Airflow. Add unit/integration tests, state diagrams and examples. Verify acceptance before proceeding.
+
+---
+
+## Implemented in Phase 06
+
+- **Custom DAG Engine**: [DAG_ENGINE.md](DAG_ENGINE.md) (`backend/app/scheduler/dag.py`)
+- **Scheduler Algorithm & Concurrency**: [SCHEDULER_ALGORITHM.md](SCHEDULER_ALGORITHM.md) (`backend/app/scheduler/service.py`, `backend/app/scheduler/main.py`)
+- **State Machines**: [TASK_STATE_MACHINE.md](TASK_STATE_MACHINE.md) (`backend/app/scheduler/state_machine.py`)
+- **Cron Engine**: [CRON_SCHEDULING.md](CRON_SCHEDULING.md) (`backend/app/scheduler/cron.py`)
+- **Outbox Contract**: [OUTBOX_MESSAGE_CONTRACT.md](OUTBOX_MESSAGE_CONTRACT.md)
+- **Failure Recovery**: [FAILURE_RECOVERY.md](FAILURE_RECOVERY.md)
+- **Testing & Demo Guide**: [SCHEDULER_TESTING_GUIDE.md](SCHEDULER_TESTING_GUIDE.md) (`scripts/demo_scheduler.py`, `examples/*.json`)

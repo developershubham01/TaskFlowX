@@ -28,3 +28,12 @@ OpenAPI docs work; valid login and token rotation; role permission tests; foreig
 
 ## Prompt
 Implement phase 05 with secure defaults, real database-backed endpoints and API tests. Report actual tests and any temporary development-only decisions.
+
+---
+
+## Implemented in Phase 05
+
+- **API Reference**: [API_REFERENCE.md](API_REFERENCE.md) (27 OpenAPI paths under `/api/v1` + `/health/*`).
+- **Authentication & Refresh Rotation**: [AUTHENTICATION_FLOW.md](AUTHENTICATION_FLOW.md) — `scrypt` password hashing, HS256 JWT access tokens, `refresh_sessions` table (`8de2f4ef95a2`) with family-level reuse detection, HttpOnly refresh cookie + `X-CSRF-Token` double-submit protection, and Redis rate limiting.
+- **Workspace RBAC**: [RBAC_PERMISSION_MATRIX.md](RBAC_PERMISSION_MATRIX.md) — `owner`, `admin`, `developer`, `viewer` roles with last-owner protection and privilege escalation checks.
+- **Testing Guide**: [API_TESTING_GUIDE.md](API_TESTING_GUIDE.md) — Swagger UI, PowerShell, and `curl` examples.

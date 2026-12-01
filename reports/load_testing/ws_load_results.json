@@ -1,0 +1,29 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "stages": [
+    {
+      "concurrency": 10,
+      "succeeded": 10,
+      "failed": 0,
+      "p50_connect_ms": 262.83,
+      "p95_connect_ms": 304.07,
+      "errors": []
+    },
+    {
+      "concurrency": 25,
+      "succeeded": 25,
+      "failed": 0,
+      "p50_connect_ms": 643.05,
+      "p95_connect_ms": 713.09,
+      "errors": []
+    },
+    {
+      "concurrency": 50,
+      "succeeded": 50,
+      "failed": 0,
+      "p50_connect_ms": 973.63,
+      "p95_connect_ms": 1051.97,
+      "errors": []
+    }
+  ]
+}

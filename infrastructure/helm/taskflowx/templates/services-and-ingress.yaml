@@ -1,0 +1,149 @@
+{{- $full := include "taskflowx.fullname" . -}}
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: api
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: api
+  ports:
+    - name: http
+      port: {{ .Values.api.port }}
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $full }}-frontend
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: frontend
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: frontend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $full }}-scheduler
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: scheduler
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: scheduler
+  ports:
+    - name: health
+      port: {{ .Values.scheduler.healthPort }}
+      targetPort: health
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $full }}-dispatcher
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: dispatcher
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: dispatcher
+  ports:
+    - name: health
+      port: {{ .Values.dispatcher.healthPort }}
+      targetPort: health
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $full }}-worker
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: worker
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: worker
+  ports:
+    - name: health
+      port: {{ .Values.worker.healthPort }}
+      targetPort: health
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $full }}-event-relay
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+    app.kubernetes.io/component: event-relay
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/component: event-relay
+  ports:
+    - name: health
+      port: {{ .Values.eventRelay.healthPort }}
+      targetPort: health
+{{- if .Values.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $full }}-ingress
+  labels:
+    {{- include "taskflowx.labels" . | nindent 4 }}
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "2m"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+    nginx.ingress.kubernetes.io/websocket-services: "api"
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  {{- if .Values.ingress.tls.enabled }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host }}
+      secretName: {{ .Values.ingress.tls.secretName }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host }}
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: {{ .Values.api.port }}
+          - path: /health
+            pathType: Prefix
+            backend:
+              service:
+                name: api
+                port:
+                  number: {{ .Values.api.port }}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $full }}-frontend
+                port:
+                  number: 80
+{{- end }}

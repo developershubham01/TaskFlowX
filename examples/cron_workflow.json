@@ -1,0 +1,20 @@
+{
+  "name": "Cron Scheduled Pipeline",
+  "description": "Workflow intended to be triggered on a cron schedule in UTC/IANA timezone",
+  "publish": true,
+  "schedule": {
+    "name": "every-15-min",
+    "cron_expression": "*/15 * * * *",
+    "timezone": "UTC",
+    "misfire_policy": "FIRE_ONCE"
+  },
+  "dag_definition": {
+    "nodes": [
+      {"node_key": "snapshot", "display_name": "Take Snapshot", "task_type": "demo.snapshot", "priority": "NORMAL"},
+      {"node_key": "verify", "display_name": "Verify Snapshot", "task_type": "demo.verify", "priority": "NORMAL"}
+    ],
+    "edges": [
+      {"upstream_node_key": "snapshot", "downstream_node_key": "verify"}
+    ]
+  }
+}

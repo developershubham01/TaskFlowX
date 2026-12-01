@@ -1,4 +1,4 @@
-"""Migration runner. Domain metadata/revisions arrive in Phase 04."""
+"""Alembic migration runner bound to TaskFlowX SQLAlchemy metadata."""
 
 import asyncio
 
@@ -7,11 +7,16 @@ from sqlalchemy import Connection
 from sqlalchemy.ext.asyncio import create_async_engine
 from sqlalchemy.pool import NullPool
 
+import app.db.models  # noqa: F401
 from app.core.config import get_settings
+from app.core.event_loop import create_event_loop
+from app.db.base import Base
+
+target_metadata = Base.metadata
 
 
 def run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=None)
+    context.configure(connection=connection, target_metadata=target_metadata, compare_type=True)
     with context.begin_transaction():
         context.run_migrations()
 
@@ -29,10 +34,11 @@ if context.is_offline_mode():
     context.configure(
         url=get_settings().database_url.get_secret_value(),
         literal_binds=True,
-        target_metadata=None,
+        target_metadata=target_metadata,
+        compare_type=True,
         dialect_opts={"paramstyle": "named"},
     )
     with context.begin_transaction():
         context.run_migrations()
 else:
-    asyncio.run(run_online())
+    asyncio.run(run_online(), loop_factory=create_event_loop)
