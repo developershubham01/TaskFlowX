@@ -26,6 +26,14 @@
 > **Deployment Status Notice**: Local Docker Compose (`19` containers) and local Docker Desktop Kubernetes (`Helm v4.3.2`, `v1.36.1`) deployments are **verified**. **Public production deployment remains BLOCKED** due to 4 unresolved upstream CRITICAL CVEs in `nginx 1.30.6-r1` inside `taskflowx-frontend:latest` (see [Security Architecture](#security-architecture) and [docs/FINAL_SECURITY_REPORT.md](docs/FINAL_SECURITY_REPORT.md)).
 
 ---
+##passwords
+
+Admin: admin@taskflowx.local (demo_admin)
+Operator: operator@taskflowx.local (demo_operator)
+Viewer: viewer@taskflowx.local (demo_viewer)
+
+TaskFlowX-Dev-Only-ChangeMe!
+
 
 ## Table of Contents
 - [Problem Statement](#problem-statement)
